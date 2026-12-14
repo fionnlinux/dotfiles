@@ -33,3 +33,5 @@ fi
 if [ -f ~/dotfiles/aliases/bash-toolkit.sh ]; then
     source ~/dotfiles/aliases/bash-toolkit.sh
 fi
+export PATH=~/.npm-global/bin:$PATH
+export GTK_BACKDROP=1
