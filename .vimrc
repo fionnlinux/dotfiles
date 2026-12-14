@@ -31,4 +31,4 @@ set undodir=~/.vim/undodir  " Store undo files in dedicated directory
 " --- Appearance ---
 syntax on           " Enable syntax highlighting
 set termguicolors   " Use full 24-bit colour
-colorscheme slate   " Colour scheme - change to preference
+colorscheme retrobox   " Colour scheme - change to preference
