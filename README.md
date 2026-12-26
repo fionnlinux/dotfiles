@@ -1,19 +1,41 @@
 # dotfiles
 
-My config files for Bash, Vim and Git on Fedora KDE, kept in Git so I
-can track changes and learn as I go. Mirrored on GitHub and Codeberg.
+My config files for a keyboard-first Niri desktop on Fedora, along with
+Bash, Vim and Git. The desktop, terminal and editors use the colours from
+[fionnlinux.com](https://fionnlinux.com): navy, teal and coral. Kept in Git
+so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 
 ## Contents
 
+### Shell and editors
+
 | File | Description |
 |------|-------------|
-| `.bashrc` | Bash config, which loads the alias files below |
+| `.bashrc` | Bash config, which loads the alias files, Rust and Starship if they're there |
 | `.vimrc` | Vim config for editing, indentation, search and appearance |
 | `.gitignore` | Keeps Vim undo files and other local files out of the repo |
 | `aliases/tibia.sh` | Shortcuts for the family OpenTibia (Canary) server |
 | `aliases/bash-toolkit.sh` | Shortcuts for scripts in [bash-toolkit](https://github.com/fionnlinux/bash-toolkit) |
+| `starship/` | Prompt: folder, Git branch and status |
+| `vim/colors/` | My fionnlinux colour scheme for Vim |
+| `vscodium/` | VSCodium settings and colours |
+
+### Desktop
+
+| Folder | Description |
+|--------|-------------|
+| `niri/` | Niri, the window manager: key bindings, borders and startup programs |
+| `waybar/` | Top bar with workspaces, volume, network, battery and clock |
+| `alacritty/` | Terminal |
+| `fuzzel/` | App launcher |
+| `mako/` | Notifications |
+| `swaylock/` | Lock screen |
+| `wallpapers/` | Pixel crown wallpapers |
 
 ## Usage
+
+These are the steps I used on my own laptop. I haven't tried them on a
+fresh install yet.
 
 Clone the repo:
 
@@ -29,11 +51,14 @@ mv ~/.bashrc ~/.bashrc.bak
 mv ~/.vimrc ~/.vimrc.bak
 ```
 
-Link the files into place:
+### Shell and Vim
 
 ```bash
+mkdir -p ~/.config ~/.vim/colors
 ln -s ~/dotfiles/.bashrc ~/.bashrc
 ln -s ~/dotfiles/.vimrc ~/.vimrc
+ln -s ~/dotfiles/vim/colors/fionnlinux.vim ~/.vim/colors/fionnlinux.vim
+ln -s ~/dotfiles/starship/starship.toml ~/.config/starship.toml
 ```
 
 Reload your shell:
@@ -42,11 +67,67 @@ Reload your shell:
 source ~/.bashrc
 ```
 
+### Desktop
+
+Install the programs (Fedora):
+
+```bash
+sudo dnf install niri waybar fuzzel mako swaybg swaylock swayidle alacritty \
+    brightnessctl playerctl pavucontrol wl-clipboard NetworkManager-tui \
+    google-roboto-mono-fonts
+```
+
+Starship isn't in Fedora's own repos, so I install it with Cargo:
+
+```bash
+cargo install starship --locked
+```
+
+The workspace numbers use
+[Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P). Put the
+font file in `~/.local/share/fonts` and run `fc-cache -f`.
+
+Link the files into place:
+
+```bash
+mkdir -p ~/.config/{niri,alacritty,fuzzel,mako,swaylock} ~/.config/VSCodium/User
+ln -s ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
+ln -s ~/dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+ln -s ~/dotfiles/fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
+ln -s ~/dotfiles/mako/config ~/.config/mako/config
+ln -s ~/dotfiles/swaylock/config ~/.config/swaylock/config
+ln -s ~/dotfiles/vscodium/settings.json ~/.config/VSCodium/User/settings.json
+ln -s ~/dotfiles/waybar ~/.config/waybar
+```
+
+Check the Niri config, then log out and choose Niri at the login screen:
+
+```bash
+niri validate
+```
+
+### Firefox
+
+Install [Firefox Color](https://color.firefox.com), then open
+[my theme](https://color.firefox.com/?theme=XQAAAAIPAQAAAAAAAABBKYhm849SCia2CaaEGccwS-xMDPr0sKyIMb-4JIMZnD16hs6S0z9xHrMQM8oZ6j6AamiFFjers2gFsuNxPhKPWjjYfGQjRM3yuSVmvHeHnQ4rJpG20YHPTNPUyWdHG7f6RAeJ5Ku66GTKz5JKYRUiW-BT1cKe-J2Y5JxQuxTHYtCcgsFyuvvP-wcpPwOgMAZP_q0vCju98md_k-t7on1LAP-ryDng).
+
+## Colours
+
+| Colour | Hex | Used for |
+|--------|-----|----------|
+| Navy | `#14222b` | Backgrounds |
+| Dark navy | `#0c171e` | Bars and sidebars |
+| Teal | `#5ec8d8` | Whatever's active or selected |
+| Coral | `#fb923c` | The crown, cursor and warnings |
+| Light grey | `#cbd5dc` | Text |
+
 ## Environment
 
-- **OS:** Fedora KDE
-- **Shell:** Bash
-- **Editor:** Vim
+- **OS:** Fedora, with KDE Plasma installed alongside
+- **Desktop:** Niri
+- **Terminal:** Alacritty
+- **Shell:** Bash, with Starship
+- **Editors:** VSCodium and Vim
 
 ## Mirror
 
