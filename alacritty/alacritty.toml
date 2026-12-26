@@ -1,0 +1,48 @@
+# fionnlinux colours for Alacritty
+# Matches the site's dark mode: navy background, teal, coral
+
+[window]
+padding = { x = 10, y = 10 }
+dynamic_padding = true
+
+[font]
+normal = { family = "Roboto Mono", style = "Regular" }
+size = 11.0
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#14222b"
+foreground = "#cbd5dc"
+
+[colors.cursor]
+text = "#14222b"
+cursor = "#fb923c"
+
+[colors.selection]
+text = "#f0f4f6"
+background = "#c2410c"
+
+[colors.normal]
+black = "#0c171e"
+red = "#e5534b"
+green = "#7fb069"
+yellow = "#fdba74"
+blue = "#0e8aa3"
+magenta = "#b48ead"
+cyan = "#80d4e0"
+white = "#cbd5dc"
+
+[colors.bright]
+black = "#4a5b65"
+red = "#f47067"
+green = "#9ccc84"
+yellow = "#fed7aa"
+blue = "#5ec8d8"
+magenta = "#c8a2c8"
+cyan = "#a9e3eb"
+white = "#f0f4f6"
