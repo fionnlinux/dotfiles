@@ -1,0 +1,18 @@
+# fionnlinux colours for swaylock
+color=14222b
+indicator-idle-visible
+indicator-radius=90
+indicator-thickness=10
+inside-color=14222b
+ring-color=0e8aa3
+line-color=14222b
+separator-color=14222b
+text-color=cbd5dc
+key-hl-color=fb923c
+bs-hl-color=f97316
+inside-ver-color=14222b
+ring-ver-color=5ec8d8
+text-ver-color=cbd5dc
+inside-wrong-color=14222b
+ring-wrong-color=e5534b
+text-wrong-color=cbd5dc

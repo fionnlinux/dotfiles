@@ -1,0 +1,13 @@
+# fionnlinux colours for mako
+font=Roboto Mono 11
+background-color=#14222b
+text-color=#cbd5dc
+border-color=#5ec8d8
+border-size=2
+border-radius=8
+padding=12
+default-timeout=6000
+
+[urgency=critical]
+border-color=#f97316
+default-timeout=0
