@@ -271,7 +271,7 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
-spawn-sh-at-startup "swaybg -m fill -i ~/Pictures/Wallpapers/fionnlinux-crown.png"
+spawn-sh-at-startup "swaybg -m fill -i ~/dotfiles/wallpapers/fionnlinux-crown.png"
 spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
