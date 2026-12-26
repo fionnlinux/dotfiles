@@ -1,0 +1,57 @@
+// fionnlinux bar for Niri
+{
+    "layer": "top",
+    "position": "top",
+    "height": 48,
+    "spacing": 0,
+
+    "modules-left": ["custom/crown", "niri/workspaces"],
+    "modules-right": ["tray", "pulseaudio", "network", "battery", "clock"],
+
+    // The crown itself is drawn in style.css
+    "custom/crown": {
+        "format": " ",
+        "tooltip": false,
+        "on-click": "fuzzel"
+    },
+
+    "niri/workspaces": {
+        "format": "{index}"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+    "pulseaudio": {
+        "format": "vol {volume}%",
+        "format-bluetooth": "bt {volume}%",
+        "format-muted": "muted",
+        "on-click": "pavucontrol"
+    },
+
+    // The network's name only shows in the tooltip, to keep it out of screenshots
+    "network": {
+        "format-wifi": "wifi {signalStrength}%",
+        "format-ethernet": "wired",
+        "format-disconnected": "offline",
+        "tooltip-format-wifi": "{essid}",
+        "on-click": "alacritty -e nmtui"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "bat {capacity}%",
+        "format-charging": "bat {capacity}% +",
+        "tooltip-format": "{timeTo}"
+    },
+
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}
