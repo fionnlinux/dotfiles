@@ -1,1 +1,21 @@
+# Vim
 .*.un~
+.*.sw?
+*~
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.token
+id_rsa*
+id_ed25519*
+
+# Local copies and logs
+*.bak
+*.log
+
+# Desktop clutter
+.directory
+.DS_Store
