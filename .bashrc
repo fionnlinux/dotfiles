@@ -35,3 +35,13 @@ if [ -f ~/dotfiles/aliases/bash-toolkit.sh ]; then
 fi
 export PATH=~/.npm-global/bin:$PATH
 export GTK_BACKDROP=1
+
+# Load Rust
+if [ -f "$HOME/.cargo/env" ]; then
+    source "$HOME/.cargo/env"
+fi
+
+# Load Starship prompt
+if command -v starship > /dev/null 2>&1; then
+    eval "$(starship init bash)"
+fi
