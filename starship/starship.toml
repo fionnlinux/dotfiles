@@ -1,0 +1,58 @@
+# fionnlinux prompt for Starship
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "fionnlinux"
+add_newline = true
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$rust\
+$cmd_duration\
+$character"""
+
+[palettes.fionnlinux]
+teal = "#5ec8d8"
+teal_dark = "#0e8aa3"
+coral = "#fb923c"
+grey = "#8fa3ae"
+red = "#f47067"
+
+[username]
+show_always = true
+style_user = "bold coral"
+style_root = "bold red"
+format = "[$user]($style) "
+
+[directory]
+style = "bold teal"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " ro"
+
+[git_branch]
+format = "on [$branch]($style) "
+style = "grey"
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "grey"
+
+[rust]
+format = "via [rust $version]($style) "
+style = "teal_dark"
+detect_extensions = []
+detect_files = ["Cargo.toml"]
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "grey"
+
+[character]
+success_symbol = "[❯](bold coral)"
+error_symbol = "[❯](bold red)"
