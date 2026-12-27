@@ -33,6 +33,7 @@ so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 | `fuzzel/` | App launcher |
 | `mako/` | Notifications |
 | `swaylock/` | Lock screen |
+| `kde/` | Colour scheme for Dolphin and other KDE apps |
 | `xdg-desktop-portal/` | Makes "Open file" windows work in Niri |
 | `wallpapers/` | Pixel crown wallpapers |
 | `images/` | The screenshot above |
@@ -113,6 +114,18 @@ Check the Niri config, then log out and choose Niri at the login screen:
 
 ```bash
 niri validate
+```
+
+### KDE apps
+
+With KDE Plasma installed, this switches on the colour scheme and an icon
+set that shows up on dark backgrounds:
+
+```bash
+mkdir -p ~/.local/share/color-schemes
+ln -s ~/dotfiles/kde/fionnlinux.colors ~/.local/share/color-schemes/fionnlinux.colors
+plasma-apply-colorscheme fionnlinux
+gsettings set org.gnome.desktop.interface icon-theme 'breeze-dark'
 ```
 
 ### Firefox
