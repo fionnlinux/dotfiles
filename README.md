@@ -7,6 +7,9 @@ so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 
 ![My Niri desktop: fionnlinux.com on the left and a terminal showing system info beside a pixel crown on the right, both in navy, teal and coral](images/desktop.png)
 
+I wrote about switching to Niri in
+[The Desktop That Scrolls Sideways](https://fionnlinux.com/posts/red-ramble-4-the-desktop-that-scrolls-sideways/).
+
 ## Contents
 
 ### Shell and editors
