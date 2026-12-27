@@ -5,6 +5,8 @@ Bash, Vim and Git. The desktop, terminal and editors use the colours from
 [fionnlinux.com](https://fionnlinux.com): navy, teal and coral. Kept in Git
 so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 
+![My Niri desktop: fionnlinux.com on the left and a terminal showing system info beside a pixel crown on the right, both in navy, teal and coral](images/desktop.png)
+
 ## Contents
 
 ### Shell and editors
@@ -13,10 +15,11 @@ so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 |------|-------------|
 | `.bashrc` | Bash config, which loads the alias files, Rust and Starship if they're there |
 | `.vimrc` | Vim config for editing, indentation, search and appearance |
-| `.gitignore` | Keeps Vim undo files and other local files out of the repo |
+| `.gitignore` | Keeps secrets, backups and Vim's own files out of the repo |
 | `aliases/tibia.sh` | Shortcuts for the family OpenTibia (Canary) server |
 | `aliases/bash-toolkit.sh` | Shortcuts for scripts in [bash-toolkit](https://github.com/fionnlinux/bash-toolkit) |
 | `starship/` | Prompt: folder, Git branch and status |
+| `fastfetch/` | System info with my pixel crown |
 | `vim/colors/` | My fionnlinux colour scheme for Vim |
 | `vscodium/` | VSCodium settings and colours |
 
@@ -30,7 +33,9 @@ so I can track changes and learn as I go. Mirrored on GitHub and Codeberg.
 | `fuzzel/` | App launcher |
 | `mako/` | Notifications |
 | `swaylock/` | Lock screen |
+| `xdg-desktop-portal/` | Makes "Open file" windows work in Niri |
 | `wallpapers/` | Pixel crown wallpapers |
+| `images/` | The screenshot above |
 
 ## Usage
 
@@ -59,6 +64,7 @@ ln -s ~/dotfiles/.bashrc ~/.bashrc
 ln -s ~/dotfiles/.vimrc ~/.vimrc
 ln -s ~/dotfiles/vim/colors/fionnlinux.vim ~/.vim/colors/fionnlinux.vim
 ln -s ~/dotfiles/starship/starship.toml ~/.config/starship.toml
+ln -s ~/dotfiles/fastfetch ~/.config/fastfetch
 ```
 
 Reload your shell:
@@ -74,7 +80,8 @@ Install the programs (Fedora):
 ```bash
 sudo dnf install niri waybar fuzzel mako swaybg swaylock swayidle alacritty \
     brightnessctl playerctl pavucontrol wl-clipboard NetworkManager-tui \
-    google-roboto-mono-fonts
+    xwayland-satellite xdg-desktop-portal-gtk xdg-desktop-portal-gnome \
+    fastfetch google-roboto-mono-fonts
 ```
 
 Starship isn't in Fedora's own repos, so I install it with Cargo:
@@ -90,12 +97,14 @@ font file in `~/.local/share/fonts` and run `fc-cache -f`.
 Link the files into place:
 
 ```bash
-mkdir -p ~/.config/{niri,alacritty,fuzzel,mako,swaylock} ~/.config/VSCodium/User
+mkdir -p ~/.config/{niri,alacritty,fuzzel,mako,swaylock,xdg-desktop-portal}
+mkdir -p ~/.config/VSCodium/User
 ln -s ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
 ln -s ~/dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 ln -s ~/dotfiles/fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
 ln -s ~/dotfiles/mako/config ~/.config/mako/config
 ln -s ~/dotfiles/swaylock/config ~/.config/swaylock/config
+ln -s ~/dotfiles/xdg-desktop-portal/niri-portals.conf ~/.config/xdg-desktop-portal/niri-portals.conf
 ln -s ~/dotfiles/vscodium/settings.json ~/.config/VSCodium/User/settings.json
 ln -s ~/dotfiles/waybar ~/.config/waybar
 ```
