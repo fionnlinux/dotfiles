@@ -641,3 +641,7 @@ binds {
 overview {
     backdrop-color "#0c171e"
 }
+
+environment {
+    QT_QPA_PLATFORMTHEME "kde"
+}
