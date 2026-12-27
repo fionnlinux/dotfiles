@@ -1,5 +1,7 @@
 # fionnlinux colours for swaylock
 color=14222b
+image=~/dotfiles/wallpapers/fionnlinux-lock.png
+indicator-y-position=680
 indicator-idle-visible
 indicator-radius=90
 indicator-thickness=10
