@@ -29,10 +29,6 @@ if [ -f ~/dotfiles/aliases/tibia.sh ]; then
     source ~/dotfiles/aliases/tibia.sh
 fi
 
-# Load bash-toolkit aliases
-if [ -f ~/dotfiles/aliases/bash-toolkit.sh ]; then
-    source ~/dotfiles/aliases/bash-toolkit.sh
-fi
 export PATH=~/.npm-global/bin:$PATH
 export GTK_BACKDROP=1
 
@@ -42,6 +38,6 @@ if [ -f "$HOME/.cargo/env" ]; then
 fi
 
 # Load Starship prompt
-if command -v starship > /dev/null 2>&1; then
+if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
 fi

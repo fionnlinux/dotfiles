@@ -20,7 +20,6 @@ I wrote about switching to Niri in
 | `.vimrc` | Vim config for editing, indentation, search and appearance |
 | `.gitignore` | Keeps secrets, backups and Vim's own files out of the repo |
 | `aliases/tibia.sh` | Shortcuts for the family OpenTibia (Canary) server |
-| `aliases/bash-toolkit.sh` | Shortcuts for scripts in [bash-toolkit](https://github.com/fionnlinux/bash-toolkit) |
 | `starship/` | Prompt: folder, Git branch and status |
 | `fastfetch/` | System info with my pixel crown |
 | `vim/colors/` | My fionnlinux colour scheme for Vim |
